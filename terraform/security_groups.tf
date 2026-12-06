@@ -47,14 +47,14 @@ resource "aws_security_group" "app" {
     from_port = 8080
     to_port = 8080
     protocol = "tcp"
-    security_groups = [ aws_security_group.monitoring , aws_security_group.alb ]
+    security_groups = [ aws_security_group.monitoring.id , aws_security_group.alb.id ]
   }
 
   ingress {
     from_port = 9100
     to_port = 9100
     protocol = "tcp"
-    security_groups = [ aws_security_group.monitoring ]
+    security_groups = [ aws_security_group.monitoring.id ]
   }
   tags = {
     "name" = "app-sg"

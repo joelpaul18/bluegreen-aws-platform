@@ -2,8 +2,8 @@ resource "aws_lb" "alb" {
   name = "app-alb"
   internal = false
   load_balancer_type = "application"
-  security_groups = [ aws_security_group.alb ]
-  subnets = [ aws_subnet.public_subnet[*].id ]
+  security_groups = [ aws_security_group.alb.id ]
+  subnets = aws_subnet.public_subnet[*].id 
 
 }
 
@@ -13,6 +13,7 @@ resource "aws_lb_target_group" "targetgroup" {
     port = 80
     target_type = "instance"
     vpc_id = aws_vpc.main.id
+    protocol = "HTTP"
 
     health_check {
       path = "/health"

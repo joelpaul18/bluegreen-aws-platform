@@ -1,6 +1,6 @@
 resource "aws_iam_role" "app-role" {
   name = "app-ec2-role"
-  assume_role_policy = jsondecode({
+  assume_role_policy = jsonencode({
     "Version": "2012-10-17",
     "Statement": [
         {
@@ -27,7 +27,7 @@ resource "aws_iam_role_policy" "app_parameter_access" {
   name = "app-parameter-access"
   role = aws_iam_role.app-role.id
 
-  policy = jsondecode({
+  policy = jsonencode({
 	"Version": "2012-10-17",
 	"Statement": [
 		{
@@ -47,7 +47,7 @@ resource "aws_iam_role_policy" "app_parameter_access" {
 
 resource "aws_iam_role" "monitoring-role" {
   name = "monitoring-ec2-role"
-  assume_role_policy = jsondecode({
+  assume_role_policy = jsonencode({
     "Version": "2012-10-17",
     "Statement": [
         {
@@ -73,7 +73,7 @@ resource "aws_iam_role_policy_attachment" "monitoring-ssm" {
 resource "aws_iam_role_policy" "monitoring_describe_ec2" {
   name = "monitoring-describe-ec2"
   role = aws_iam_role.monitoring-role.id
-  policy = jsondecode({
+  policy = jsonencode({
 	"Version": "2012-10-17",
 	"Statement": [
 		{

@@ -17,7 +17,7 @@ resource "aws_subnet" "public_subnet" {
   count = length(var.public_subnet_cidr)
   vpc_id = aws_vpc.main.id
   availability_zone = data.aws_availability_zones.available.names[count.index]
-  cidr_block = var.vpc_cidr[count.index]
+  cidr_block = var.public_subnet_cidr[count.index]
   tags = {
     "Name" = "public-subnet"
   }
