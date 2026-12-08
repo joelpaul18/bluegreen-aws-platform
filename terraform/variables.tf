@@ -24,3 +24,9 @@ variable "my_ip"{
   type = string
   default = "117.254.14.123"
 }
+
+variable "instance_type" {
+  description = "instance type for launch template"
+  type = string
+  default = "t3.small"
+}
