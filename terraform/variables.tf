@@ -30,3 +30,9 @@ variable "instance_type" {
   type = string
   default = "t3.small"
 }
+
+variable "mon-instance_type" {
+  description = "instance type of monitoring instance"
+  type = string
+  default = "t3.small"
+}

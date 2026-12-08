@@ -90,6 +90,22 @@ resource "aws_iam_role_policy" "monitoring_describe_ec2" {
 })
 }
 
+resource "aws_iam_role_policy" "monitoring_s3" {
+  name = "monitoring-s3-transfer"
+  role = aws_iam_role.monitoring-role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Action = [
+        "s3:GetObject"
+      ]
+      Resource = "${aws_s3_bucket.ansible_transfers.arn}/*"
+    }]
+  })
+}
+
 resource "aws_iam_instance_profile" "app-profile" {
   name = "app-ec2-profile"
   role = aws_iam_role.app-role.name
