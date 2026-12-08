@@ -1,9 +1,9 @@
-resource "aws_sns_topic" "alarm" {
+resource "aws_sns_topic" "alert" {
   name = "blue-green-alert"
 }
 
 resource "aws_sns_topic_subscription" "alarm" {
-  topic_arn = aws_sns_topic.alarm.arn
+  topic_arn = aws_sns_topic.alert.arn
   protocol = "email"
   endpoint = var.alarm-email
 }
@@ -20,10 +20,12 @@ resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
   evaluation_periods  = 1
   threshold           = 5
 
-  dimensions = aws_lb.alb.arn_suffix
+  dimensions = {
+  LoadBalancer = aws_lb.alb.arn_suffix
+  }
 
   alarm_actions = [
-    aws_sns_topic.alerts.arn
+    aws_sns_topic.alert.arn
   ]  
 }
 
@@ -42,12 +44,12 @@ resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
   threshold          = 1
 
   dimensions = {
-    LoadBalancer = aws_lb.app.arn_suffix
-    TargetGroup  = aws_lb_target_group.blue-green[count.index].arn_suffix
+    LoadBalancer = aws_lb.alb.arn_suffix
+    TargetGroup  = aws_lb_target_group.targetgroup[count.index].arn_suffix
   }
 
   alarm_actions = [
-    aws_sns_topic.alerts.arn
+    aws_sns_topic.alert.arn
   ]
 }
 
@@ -70,6 +72,6 @@ resource "aws_cloudwatch_metric_alarm" "asg_capacity" {
   }
 
   alarm_actions = [
-    aws_sns_topic.alerts.arn
+    aws_sns_topic.alert.arn
   ]
 }

@@ -1,7 +1,8 @@
 resource "aws_instance" "monitoring" {
   ami = data.aws_ami.ubuntu.id
   instance_type = var.mon-instance_type
-  security_groups = [ aws_security_group.monitoring.id ]
+  subnet_id = aws_subnet.public_subnet[0].id
+  vpc_security_group_ids = [aws_security_group.monitoring.id]
   iam_instance_profile = aws_iam_instance_profile.monitoring-profile.name
 
   root_block_device {
