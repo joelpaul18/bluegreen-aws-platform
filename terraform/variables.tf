@@ -36,3 +36,14 @@ variable "mon-instance_type" {
   type = string
   default = "t3.small"
 }
+
+variable "alarm-email" {
+  description = "email adress for alarm"
+  type = string
+  default = "awsipsrkochi@gmail.com"
+}
+
+variable "minimum_instances" {
+  description = "minimum instance that needed in a autoscalling group"
+  default = 2
+}
