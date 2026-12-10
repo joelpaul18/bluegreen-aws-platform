@@ -20,7 +20,7 @@ resource "aws_iam_role" "app-role" {
 
 resource "aws_iam_role_policy_attachment" "app-ssm" {
   role = aws_iam_role.app-role.name
-  policy_arn = data.aws_iam_policy.ssm_core.arn
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
 resource "aws_iam_role_policy" "app_parameter_access" {
@@ -67,7 +67,7 @@ resource "aws_iam_role" "monitoring-role" {
 
 resource "aws_iam_role_policy_attachment" "monitoring-ssm" {
   role = aws_iam_role.monitoring-role.name
-  policy_arn = data.aws_iam_policy.ssm_core.arn
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
 resource "aws_iam_role_policy" "monitoring_describe_ec2" {
@@ -106,6 +106,27 @@ resource "aws_iam_role_policy" "monitoring_s3" {
   })
 }
 
+resource "aws_iam_role" "packer-build" {
+  name = "packer-build-role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = "sts:AssumeRole"
+        Principal = {
+          Service = "ec2.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "packer-ssm" {
+  role = aws_iam_role.packer-build.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
 resource "aws_iam_instance_profile" "app-profile" {
   name = "app-ec2-profile"
   role = aws_iam_role.app-role.name
@@ -113,4 +134,9 @@ resource "aws_iam_instance_profile" "app-profile" {
 resource "aws_iam_instance_profile" "monitoring-profile" {
   name = "monitoring-ec2-profile"
   role = aws_iam_role.monitoring-role.name
+}
+
+resource "aws_iam_instance_profile" "packer-profile" {
+  name = "packer-ec2-profile"
+  role = aws_iam_role.packer-build.name
 }

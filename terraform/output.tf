@@ -18,3 +18,10 @@ output "target-group-green" {
   value = aws_lb_target_group.targetgroup[1].name
 }
 
+output "vpc" {
+  value = aws_vpc.main.id
+}
+
+output "subnet" {
+  value = aws_subnet.public_subnet[0].id
+}
