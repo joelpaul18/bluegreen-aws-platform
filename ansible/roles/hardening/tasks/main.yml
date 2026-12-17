@@ -1,0 +1,33 @@
+- name: Upgrade all packages
+  ansible.builtin.package:
+    name: "*"
+    state: latest
+
+- name: disable passwordless login
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '#?PasswordAuthentication'
+    line: 'PasswordAuthentication no'
+    state: present
+    backup: true
+
+- name: disable PermitRootLogin 
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '#?PermitRootLogin'
+    line: 'PermitRootLogin no'
+    state: present
+    backup: true
+
+- name: Install chrony
+  ansible.builtin.package:
+    name: chrony
+    state: present
+
+- name: Start and enable service
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: yes
+
+

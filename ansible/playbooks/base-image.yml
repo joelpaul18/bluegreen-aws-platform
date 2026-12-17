@@ -1,0 +1,9 @@
+---
+- name: Build the base image
+  hosts: all
+  become: true
+  roles:
+    - hardening
+    - docker
+    - node_exporter
+    - app_runtime
