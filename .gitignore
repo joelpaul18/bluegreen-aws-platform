@@ -3,3 +3,13 @@
 *.tfstate.*
 *.tfvars
 *.tfvars.json
+
+
+# Ansible 
+*.retry
+*.swp
+*.swo
+*~
+
+.vault_pass
+vault-password

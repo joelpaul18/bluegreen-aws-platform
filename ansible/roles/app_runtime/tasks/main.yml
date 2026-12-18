@@ -1,0 +1,8 @@
+---
+- name: Install the start-app script
+  ansible.builtin.copy:
+    src: start-app.sh
+    dest: /usr/local/bin/start-app.sh
+    owner: root
+    group: root
+    mode: "0755"
