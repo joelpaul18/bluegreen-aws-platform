@@ -4,7 +4,7 @@ resource "aws_launch_template" "blue-green" {
 
   name = count.index == 0 ? "blue-lt" : "green-lt"
 
-  image_id      = data.aws_ami.ubuntu.id
+  image_id      = data.aws_ami.al2023.id
   instance_type = var.instance_type
 
   iam_instance_profile {
@@ -25,7 +25,7 @@ resource "aws_launch_template" "blue-green" {
 
     ebs {
       volume_type = "gp3"
-      volume_size = 8
+      volume_size = 20
       encrypted   = true
     }
   }
@@ -54,6 +54,7 @@ resource "aws_autoscaling_group" "asg-blue-green" {
   ]
 
   health_check_type = "ELB"
+  health_check_grace_period = 300
 
   target_group_arns = [
     aws_lb_target_group.targetgroup[count.index].arn
@@ -69,7 +70,8 @@ resource "aws_autoscaling_group" "asg-blue-green" {
     ignore_changes = [
       desired_capacity,
       min_size,
-      launch_template
+      launch_template,
+      max_size
     ]
   }
 }
