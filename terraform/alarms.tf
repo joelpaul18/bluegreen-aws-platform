@@ -54,24 +54,38 @@ resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "asg_capacity" {
-  count = 2
+  count               = 2
+  alarm_name          = "asg-capacity-gap-${count.index == 0 ? "blue" : "green"}"
+  comparison_operator = "GreaterThanThreshold"
+  threshold           = 0
+  evaluation_periods  = 10   
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alert.arn]
 
-  alarm_name          = "asg-low-capacity-${count.index == 0 ? "blue" : "green"}"
-  comparison_operator = "LessThanThreshold"
-
-  metric_name = "GroupInServiceInstances"
-  namespace   = "AWS/AutoScaling"
-  statistic   = "Minimum"
-
-  period             = 60
-  evaluation_periods = 2
-  threshold          = var.minimum_instances
-
-  dimensions = {
-    AutoScalingGroupName = aws_autoscaling_group.asg-blue-green[count.index].name
+  metric_query {
+    id          = "gap"
+    expression  = "desired - inservice"
+    label       = "Missing instances"
+    return_data = true
   }
-
-  alarm_actions = [
-    aws_sns_topic.alert.arn
-  ]
+  metric_query {
+    id = "desired"
+    metric {
+      metric_name = "GroupDesiredCapacity"
+      namespace   = "AWS/AutoScaling"
+      period      = 60
+      stat        = "Maximum"
+      dimensions  = { AutoScalingGroupName = aws_autoscaling_group.asg-blue-green[count.index].name }
+    }
+  }
+  metric_query {
+    id = "inservice"
+    metric {
+      metric_name = "GroupInServiceInstances"
+      namespace   = "AWS/AutoScaling"
+      period      = 60
+      stat        = "Minimum"
+      dimensions  = { AutoScalingGroupName = aws_autoscaling_group.asg-blue-green[count.index].name }
+    }
+  }
 }

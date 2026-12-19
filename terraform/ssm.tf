@@ -45,3 +45,10 @@ resource "aws_ssm_parameter" "dockerhub_token" {
     ignore_changes = [value]
   }
 }
+
+resource "aws_ssm_parameter" "dockerhub_username" {
+  name  = "/app/dockerhub-username"
+  type  = "String"
+  value = "none"          # set it from the cli like docker hub token
+  lifecycle { ignore_changes = [value] }
+}
