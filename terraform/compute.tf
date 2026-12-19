@@ -44,6 +44,9 @@ resource "aws_autoscaling_group" "asg-blue-green" {
 
   name = count.index == 0 ? "blue-asg" : "green-asg"
 
+  metrics_granularity = "1Minute"
+  enabled_metrics     = ["GroupDesiredCapacity", "GroupInServiceInstances"] #it willl allow allow to collect metrix
+
   min_size         = 0
   max_size         = 0
   desired_capacity = 0

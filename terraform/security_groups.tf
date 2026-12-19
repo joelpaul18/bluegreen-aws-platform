@@ -10,6 +10,13 @@ resource "aws_security_group" "monitoring" {
     cidr_blocks = ["${var.my_ip}/32"]
   }
 
+    egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   tags = {
     "name" = "mon-sg"
   }
@@ -33,6 +40,14 @@ resource "aws_security_group" "alb" {
         protocol = "tcp"
         security_groups = [ aws_security_group.monitoring.id ]
     }
+
+    egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
     tags = {
       "name" = "alb-sg"
     }
@@ -56,6 +71,15 @@ resource "aws_security_group" "app" {
     protocol = "tcp"
     security_groups = [ aws_security_group.monitoring.id ]
   }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+
   tags = {
     "name" = "app-sg"
   }

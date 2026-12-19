@@ -28,21 +28,25 @@ resource "aws_iam_role_policy" "app_parameter_access" {
   role = aws_iam_role.app-role.id
 
   policy = jsonencode({
-	"Version": "2012-10-17",
-	"Statement": [
-		{
-			"Sid": "Statement1",
-			"Effect": "Allow",
-			"Action": [
-				"ssm:GetParameter",
-				"ssm:GetParameters"
-			],
-			"Resource": [
-				"arn:aws:ssm:ap-south-1:*:parameter/dockerhub-token"
-			]
-		}
-	]
-})
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Sid    = "Statement1"
+        Effect = "Allow"
+
+        Action = [
+          "ssm:GetParameter",
+          "ssm:GetParameters"
+        ]
+
+        Resource = [
+          aws_ssm_parameter.dockerhub_token.arn,
+          aws_ssm_parameter.dockerhub_username.arn
+        ]
+      }
+    ]
+  })
 }
 
 resource "aws_iam_role" "monitoring-role" {

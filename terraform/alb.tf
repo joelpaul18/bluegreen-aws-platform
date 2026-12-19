@@ -10,7 +10,7 @@ resource "aws_lb" "alb" {
 resource "aws_lb_target_group" "targetgroup" {
     count = 2
     name = count.index == 0 ? "blue-tg" : "green-tg"
-    port = 80
+    port = 8080
     target_type = "instance"
     vpc_id = aws_vpc.main.id
     protocol = "HTTP"

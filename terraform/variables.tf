@@ -42,8 +42,3 @@ variable "alarm-email" {
   type = string
   default = "awsipsrkochi@gmail.com"
 }
-
-variable "minimum_instances" {
-  description = "minimum instance that needed in a autoscalling group"
-  default = 2
-}
