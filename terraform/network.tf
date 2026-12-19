@@ -18,6 +18,7 @@ resource "aws_subnet" "public_subnet" {
   vpc_id = aws_vpc.main.id
   availability_zone = data.aws_availability_zones.available.names[count.index]
   cidr_block = var.public_subnet_cidr[count.index]
+  map_public_ip_on_launch = true
   tags = {
     "Name" = "public-subnet"
   }
