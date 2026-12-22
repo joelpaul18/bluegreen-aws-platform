@@ -11,5 +11,10 @@
 *.swo
 *~
 
+#packer
+packer_cache/
+manifest.json
+crash.log
+
 .vault_pass
 vault-password
