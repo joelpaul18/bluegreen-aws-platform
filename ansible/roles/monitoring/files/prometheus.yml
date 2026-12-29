@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: app
+    ec2_sd_configs:
+      - region: ap-south-1
+        port: 8080
+        filters: &filters
+          - name: tag:Role
+            values: [app]
+          - name: instance-state-name
+            values: [running]
+    relabel_configs: &labels
+      - source_labels: [__meta_ec2_tag_color]
+        target_label: color
+      - source_labels: [__meta_ec2_tag_version]
+        target_label: version
+      - source_labels: [__meta_ec2_instance_id]
+        target_label: instance_id
+
+  - job_name: node
+    ec2_sd_configs:
+      - region: ap-south-1
+        port: 9100
+        filters: *filters
+    relabel_configs: *labels
