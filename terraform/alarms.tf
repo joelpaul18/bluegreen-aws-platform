@@ -8,11 +8,11 @@ resource "aws_sns_topic_subscription" "alarm" {
   endpoint = var.alarm-email
 }
 
-resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
+resource "aws_cloudwatch_metric_alarm" "target_5xx" {
   alarm_name = "alb-server-errors"
   comparison_operator = "GreaterThanOrEqualToThreshold"
 
-  metric_name = "HTTPCode_ELB_5XX_Count"
+  metric_name = "HTTPCode_Target_5XX_Count"
   namespace   = "AWS/ApplicationELB"
   statistic   = "Sum"
 
