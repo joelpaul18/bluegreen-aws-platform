@@ -33,7 +33,8 @@ resource "aws_launch_template" "blue-green" {
   lifecycle {
     ignore_changes = [
       image_id,
-      user_data
+      user_data,
+      tag_specifications
     ]
   }
 }
