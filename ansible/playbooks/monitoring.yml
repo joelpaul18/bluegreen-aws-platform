@@ -1,0 +1,5 @@
+- name: Set up the monitoring server
+  hosts: monitoring
+  become: true
+  roles:
+    - monitoring

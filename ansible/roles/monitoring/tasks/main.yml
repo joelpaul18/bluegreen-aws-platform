@@ -1,0 +1,32 @@
+- name: install docker compose and jq
+  ansible.builtin.apt:
+    name: [docker.io, docker-compose-v2, jq]
+    state: present
+    update_cache: true
+
+- name: create the monitoring folder
+  ansible.builtin.file:
+    path: /opt/monitoring
+    state: directory
+    mode: "0755"
+
+- name: copy the config files
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "/opt/monitoring/{{ item }}"
+    mode: "0644"
+  loop: [compose.yml, prometheus.yml]
+  notify: Restart monitoring
+
+- name: copy the gate script
+  ansible.builtin.copy:
+    src: gate.sh
+    dest: /opt/monitoring/gate.sh
+    mode: "0755"
+
+- name: Start the containers
+  ansible.builtin.command: docker compose up -d
+  args:
+    chdir: /opt/monitoring
+  register: compose
+  changed_when: "'Started' in compose.stderr or 'Created' in compose.stderr"

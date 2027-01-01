@@ -1,0 +1,11 @@
+plugin: amazon.aws.aws_ec2
+regions: [ap-south-1]
+filters:
+  tag:Name: monitoring-server
+  instance-state-name: running
+hostnames: [instance-id]
+groups:
+  monitoring: true
+compose:
+  ansible_connection: "'amazon.aws.aws_ssm'"
+  ansible_aws_ssm_region: "'ap-south-1'"
