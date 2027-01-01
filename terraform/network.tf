@@ -42,3 +42,13 @@ resource "aws_route_table_association" "rt_association" {
   subnet_id = aws_subnet.public_subnet[count.index].id
   route_table_id = aws_route_table.rt.id
 }
+
+resource "aws_eip" "monitoring" {
+  instance   = aws_instance.monitoring.id
+  domain     = "vpc"
+  depends_on = [aws_internet_gateway.igw]
+}
+
+output "monitoring_ip" {
+  value = aws_eip.monitoring.public_ip
+}
