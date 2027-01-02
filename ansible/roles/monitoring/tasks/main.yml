@@ -18,6 +18,15 @@
   loop: [compose.yml, prometheus.yml]
   notify: Restart monitoring
 
+- name: Copy the Grafana files and dashboards
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /opt/monitoring/
+    mode: "0644"
+    directory_mode: "0755"
+  loop: [grafana, dashboards]
+  notify: Restart monitoring
+
 - name: copy the gate script
   ansible.builtin.copy:
     src: gate.sh
